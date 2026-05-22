@@ -1,0 +1,16 @@
+{
+  "name": "pi-smart-commit",
+  "version": "1.0.0",
+  "description": "Auto-generate conventional commit messages from Pi session diffs — feat, fix, refactor, chore with confirmation",
+  "keywords": ["pi-package", "pi-extension", "pi-tool", "git", "commit", "conventional-commits"],
+  "author": { "name": "Jay Rathod", "url": "https://github.com/Jaraxxxx" },
+  "repository": { "type": "git", "url": "https://github.com/Jaraxxxx/pi-smart-commit" },
+  "license": "MIT",
+  "type": "module",
+  "pi": { "extensions": ["./index.ts"] },
+  "peerDependencies": {
+    "@earendil-works/pi-ai": "*",
+    "@earendil-works/pi-coding-agent": "*",
+    "@earendil-works/pi-tui": "*"
+  }
+}

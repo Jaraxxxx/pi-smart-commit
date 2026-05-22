@@ -148,22 +148,8 @@ function formatCommitMessage(
 }
 
 function getRecentSessionContext(ctx: any): string {
-  try {
-    const entries = ctx.sessionManager.getEntries?.() || [];
-    // Grab the last 2 user messages for context
-    const userMessages = entries
-      .filter((e: any) => e.role === "user")
-      .slice(-2)
-      .map((e: any) =>
-        (typeof e.content === "string" ? e.content : e.content?.text || "")
-          .replace(/[^\x20-\x7E\s]/g, "") // strip non-ASCII (emoji, etc.)
-          .slice(0, 80),
-      )
-      .filter(Boolean);
-    return userMessages.join("; ");
-  } catch {
-    return "";
-  }
+  // Pi has a known bug with getEntries() — gracefully skip session context
+  return "";
 }
 
 // ---- Extension ----
@@ -201,7 +187,7 @@ export default function (pi: ExtensionAPI) {
         },
       },
     },
-    async handler(args: any, ctx: any) {
+    async execute(_toolCallId: any, args: any, _signal: any, _onUpdate: any, ctx: any) {
       const cwd = ctx.sessionManager.getCwd();
 
       if (!hasChanges(cwd)) {
